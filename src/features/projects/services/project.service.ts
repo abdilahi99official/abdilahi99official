@@ -13,8 +13,20 @@ export function getProjects() {
   return projectRepository.getProjects();
 }
 
+export function getPublishedProjects() {
+  return projectRepository.getPublishedProjects();
+}
+
 export function getProjectBySlug(slug: string) {
   return projectRepository.getProjectBySlug(projectSlugSchema.parse(slug));
+}
+
+export function getPublishedProjectBySlug(slug: string) {
+  return projectRepository.getPublishedProjectBySlug(projectSlugSchema.parse(slug));
+}
+
+export function getRelatedPublishedProjects(projectId: string, technologies: string[]) {
+  return projectRepository.getRelatedPublishedProjects(projectId, technologies);
 }
 
 export function createProject(input: CreateProjectInput) {

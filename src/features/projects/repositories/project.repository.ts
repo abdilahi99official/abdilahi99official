@@ -8,9 +8,40 @@ export function getProjects() {
   });
 }
 
+/** Public listing query: only explicitly published projects are visible. */
+export function getPublishedProjects() {
+  return prisma.project.findMany({
+    where: { status: "PUBLISHED" },
+    orderBy: [{ featured: "desc" }, { createdAt: "desc" }],
+  });
+}
+
 export function getProjectBySlug(slug: string) {
   return prisma.project.findUnique({
     where: { slug },
+  });
+}
+
+/** Public detail lookup that cannot return drafts or archived projects. */
+export function getPublishedProjectBySlug(slug: string) {
+  return prisma.project.findFirst({
+    where: { slug, status: "PUBLISHED" },
+  });
+}
+
+export function getRelatedPublishedProjects(
+  projectId: string,
+  technologies: string[],
+  take = 3,
+) {
+  return prisma.project.findMany({
+    where: {
+      id: { not: projectId },
+      status: "PUBLISHED",
+      ...(technologies.length > 0 ? { technologies: { hasSome: technologies } } : {}),
+    },
+    orderBy: [{ featured: "desc" }, { createdAt: "desc" }],
+    take,
   });
 }
 
