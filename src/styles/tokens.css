@@ -1,0 +1,24 @@
+:root {
+    /* Layout */
+    --container-width: 1280px;
+
+    /* Spacing */
+    --space-section: 6rem;
+    --space-content: 2rem;
+
+    /* Motion */
+    --transition-fast: 150ms;
+    --transition-normal: 250ms;
+    --transition-slow: 400ms;
+
+    /* Developer OS brand */
+    --brand-primary: oklch(0.65 0.2 250);
+    --brand-secondary: oklch(0.75 0.15 180);
+
+    /* Surface */
+    --surface-glass: oklch(1 0 0 / 0.7);
+}
+
+.dark {
+    --surface-glass: oklch(0.2 0 0 / 0.7);
+}
