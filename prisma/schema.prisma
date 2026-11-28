@@ -1,0 +1,32 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum ProjectStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+model Project {
+  id               String        @id @default(cuid())
+  title            String        @db.VarChar(160)
+  slug             String        @unique @db.VarChar(180)
+  shortDescription String        @db.VarChar(280)
+  description      String        @db.Text
+  featured         Boolean       @default(false)
+  status           ProjectStatus @default(DRAFT)
+  technologies     String[]      @default([])
+  githubUrl        String?       @db.VarChar(2048)
+  liveUrl          String?       @db.VarChar(2048)
+  coverImage       String?       @db.VarChar(2048)
+  createdAt        DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt        DateTime      @updatedAt @db.Timestamptz(3)
+
+  @@index([status, featured, createdAt(sort: Desc)])
+}
