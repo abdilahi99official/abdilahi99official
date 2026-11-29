@@ -60,7 +60,7 @@ Designed, developed, and delivered a live Swahili-language Forex learning platfo
 
 A human-supervised market-price information platform for **Kibaigwa International Grain Market, Dodoma**, designed to make approved crop prices accessible through lightweight interfaces.
 
-- Provides approved crop prices through mobile web, a text-first `/lite` page, JSON and plain-text endpoints, and SMS-/USSD-style callbacks with a basic-phone simulator.
+- Provides approved crop prices through mobile web, a text-first page, JSON and plain-text endpoints, and SMS-/USSD-style callbacks with a basic-phone simulator.
 - Includes an officer portal with a submit-and-approve workflow that prevents officers from approving their own submissions.
 - Adds stale-price warnings and usage metrics to support data oversight.
 - Built with **Python, FastAPI, and PostgreSQL**, and deployed on **Render**. Phone numbers are masked before storage.
@@ -73,10 +73,10 @@ An application built on the **ReliefWeb API** that uses **LangChain and an LLM**
 
 ## 🎓 Education & Certifications
 
-- **BSc Computer Science** — University of Nairobi · Expected December 2026
-- **Software Engineering module** — Power Learn Project (PLP) Africa · In progress
-- **Microsoft Azure Fundamentals (AZ-900)**
-- **PLP Africa — AI and Agentic Building (AI Safari, 2026)**
+- **BSc Computer Science**: University of Nairobi · Expected December 2026
+- **Software Engineering module**: Power Learn Project (PLP) Africa
+- **Microsoft Azure Fundamentals (AZ-900) Certified**
+- **PLP Africa: AI and Agentic Building (AI Safari, 2026) Certified**
 
 ---
 
