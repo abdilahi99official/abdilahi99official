@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Developer OS
 
-## Getting Started
+Developer OS is a portfolio site and single-administrator project CMS built with Next.js 16, React 19, TypeScript, Tailwind CSS v4, Better Auth, Prisma, and PostgreSQL.
 
-First, run the development server:
+## Requirements
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Node.js 22 or later
+- PostgreSQL
+- npm
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Local setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Install dependencies with `npm install`.
+2. Copy `.env.example` to `.env` and set the database URL, site URL, Better Auth URL and secret, and administrator email. Neon deployments should also set `DIRECT_URL` for migrations.
+3. Apply database migrations with `npx prisma migrate deploy`.
+4. Provision the first administrator as described in [Authentication setup](docs/authentication.md).
+5. Start the local server with `npm run dev`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project structure
 
-## Learn More
+- `src/app`: App Router pages, route handlers, and public/admin route groups.
+- `src/components`: shared layout, navigation, typography, UI, and admin presentation components.
+- `src/features/projects`: project schemas, server actions, services, repositories, and domain components.
+- `src/lib/auth` and `src/lib/db`: server-only authentication and database infrastructure.
+- `prisma`: schema and versioned migrations.
 
-To learn more about Next.js, take a look at the following resources:
+Public project queries only return published projects. Admin routes and every project mutation validate the authenticated administrator server-side. See [Authentication setup](docs/authentication.md) and [Production readiness review](docs/production-readiness.md) for operational and architectural details.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Commands
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `npm run dev` starts Next.js in development mode.
+- `npm run lint` runs ESLint.
+- `npx tsc --noEmit` checks TypeScript types.
+- `npx prisma validate` validates the Prisma schema.
+- `npx prisma migrate deploy` applies committed migrations to the configured database.
 
-## Deploy on Vercel
+## Production deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Vercel runs `npm run build`; migrations are applied separately from a protected release workflow with `npm run db:migrate:deploy` and the direct Neon URL. See [Production deployment](docs/deployment.md) for environment scopes, release order, and security headers.

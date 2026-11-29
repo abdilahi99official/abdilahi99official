@@ -7,8 +7,10 @@ import {
   getRelatedPublishedProjects,
 } from "@/features/projects/services/project.service";
 import { projectSlugSchema } from "@/features/projects/schemas/project.schema";
-import type { PublicProject } from "@/features/projects/types/public-project";
+import type { ProjectCardProject, PublicProject } from "@/features/projects/types/public-project";
 import { siteConfig } from "@/config/site";
+import { getProjectImageSource } from "@/features/projects/utils/image";
+import { getExternalProjectUrl } from "@/features/projects/utils/url";
 
 const findPublicProject = cache(async (slug: string) => {
   const parsedSlug = projectSlugSchema.safeParse(slug);
@@ -17,6 +19,10 @@ const findPublicProject = cache(async (slug: string) => {
 });
 
 function toPublicProject(project: NonNullable<Awaited<ReturnType<typeof findPublicProject>>>): PublicProject {
+  return { ...project, createdAt: project.createdAt.toISOString() };
+}
+
+function toProjectCardProject(project: Awaited<ReturnType<typeof getRelatedPublishedProjects>>[number]): ProjectCardProject {
   return { ...project, createdAt: project.createdAt.toISOString() };
 }
 
@@ -33,17 +39,20 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   }
 
   const path = `/projects/${project.slug}`;
-  const canonical = canonicalUrl(path);
-  const image = project.coverImage ? [{ url: project.coverImage, alt: `${project.title} project cover` }] : undefined;
-  const description = project.shortDescription;
+  const canonical = getExternalProjectUrl(project.canonicalUrl) ?? canonicalUrl(path);
+  const socialImage = getProjectImageSource(project.ogImage ?? project.coverImage)?.src;
+  const image = socialImage ? [{ url: socialImage, alt: `${project.title} project cover` }] : undefined;
+  const description = project.seoDescription ?? project.shortDescription;
+  const title = project.seoTitle ?? project.title;
+  const socialTitle = `${title} | ${siteConfig.name}`;
 
   return {
-    title: `${project.title} | ${siteConfig.name}`,
+    title,
     description,
     keywords: ["software project", "portfolio", ...project.technologies],
     alternates: { canonical },
     openGraph: {
-      title: `${project.title} | ${siteConfig.name}`,
+      title: socialTitle,
       description,
       type: "article",
       url: canonical,
@@ -52,9 +61,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     },
     twitter: {
       card: image ? "summary_large_image" : "summary",
-      title: `${project.title} | ${siteConfig.name}`,
+      title: socialTitle,
       description,
-      images: project.coverImage ? [project.coverImage] : undefined,
+      images: socialImage ? [socialImage] : undefined,
     },
   };
 }
@@ -66,19 +75,23 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
   const related = await getRelatedPublishedProjects(project.id, project.technologies);
   const detailData = toPublicProject(project);
-  const relatedData = related.map(toPublicProject);
-  const canonical = canonicalUrl(`/projects/${project.slug}`);
+  const relatedData = related.map(toProjectCardProject);
+  const canonical = getExternalProjectUrl(project.canonicalUrl) ?? canonicalUrl(`/projects/${project.slug}`);
+  const coverImage = getProjectImageSource(project.ogImage ?? project.coverImage)?.src;
+  const structuredImage = coverImage ? new URL(coverImage, siteConfig.url).toString() : undefined;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareSourceCode",
     name: project.title,
-    description: project.shortDescription,
+    description: project.seoDescription ?? project.shortDescription,
     keywords: project.technologies,
-    codeRepository: project.githubUrl ?? undefined,
-    url: project.liveUrl ?? canonical,
-    image: project.coverImage ?? undefined,
+    codeRepository: getExternalProjectUrl(project.githubUrl) ?? undefined,
+    url: getExternalProjectUrl(project.liveUrl) ?? canonical,
+    image: structuredImage,
+    mainEntityOfPage: canonical,
     dateCreated: project.createdAt.toISOString(),
     dateModified: project.updatedAt.toISOString(),
+    inLanguage: "en",
   };
 
   return (
@@ -87,7 +100,13 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
-      <ProjectDetail project={detailData} relatedProjects={relatedData} />
+      <ProjectDetail project={detailData} relatedProjects={relatedData} caseStudy={{
+        architecture: project.architecture ?? undefined,
+        problem: project.problem ?? undefined,
+        solution: project.solution ?? undefined,
+        lessonsLearned: project.lessonsLearned ?? undefined,
+        gallery: project.gallery.map((src) => ({ src, alt: `${project.title} project image` })),
+      }} />
     </>
   );
 }

@@ -4,11 +4,11 @@ import { Image as ImageIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Text } from "@/components/shared/typography/Text";
-import type { PublicProject } from "@/features/projects/types/public-project";
+import type { ProjectCardProject } from "@/features/projects/types/public-project";
 import { getProjectImageSource } from "@/features/projects/utils/image";
 
 export type ProjectCardProps = {
-  project: PublicProject;
+  project: ProjectCardProject;
 };
 
 /** Linked project preview with a single, predictable keyboard focus target. */

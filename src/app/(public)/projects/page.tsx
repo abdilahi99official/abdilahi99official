@@ -8,11 +8,11 @@ import { LoadingSpinner } from "@/components/ui/LoadingSpinner";
 import { getPublishedProjects } from "@/features/projects/services/project.service";
 import { ProjectCard } from "@/features/projects/components/ProjectCard";
 import { ProjectFilters } from "@/features/projects/components/ProjectFilters";
-import type { PublicProject } from "@/features/projects/types/public-project";
+import type { ProjectCardProject } from "@/features/projects/types/public-project";
 import { EmptyState } from "@/components/ui/EmptyState";
 
 export const metadata: Metadata = {
-  title: "Projects | Developer OS",
+  title: "Projects",
   description: "Selected software projects, technical case studies, and experiments.",
   keywords: ["software projects", "portfolio", "case studies"],
   alternates: { canonical: "/projects" },
@@ -35,13 +35,13 @@ function firstParam(value: string | string[] | undefined): string {
   return typeof value === "string" ? value : "";
 }
 
-function toPublicProject(project: Awaited<ReturnType<typeof getPublishedProjects>>[number]): PublicProject {
+function toPublicProject(project: Awaited<ReturnType<typeof getPublishedProjects>>[number]): ProjectCardProject {
   return { ...project, createdAt: project.createdAt.toISOString() };
 }
 
 async function ProjectResults({ searchParams }: { searchParams: SearchParams }) {
   const [params, dbProjects] = await Promise.all([searchParams, getPublishedProjects()]);
-  const query = firstParam(params.q).trim().toLocaleLowerCase();
+  const query = firstParam(params.q).trim().slice(0, 120).toLocaleLowerCase();
   const technology = firstParam(params.technology);
   const requestedSort = firstParam(params.sort);
   const sort = requestedSort === "oldest" || requestedSort === "featured" ? requestedSort : "newest";
@@ -50,7 +50,7 @@ async function ProjectResults({ searchParams }: { searchParams: SearchParams }) 
   const technologies = [...new Set(projects.flatMap((project) => project.technologies))]
     .sort((a, b) => a.localeCompare(b));
   const filtered = projects.filter((project) => {
-    const matchesQuery = !query || [project.title, project.shortDescription, project.description, ...project.technologies]
+    const matchesQuery = !query || [project.title, project.shortDescription, ...project.technologies]
       .some((field) => field.toLocaleLowerCase().includes(query));
     const matchesTechnology = !technology || project.technologies.includes(technology);
     return matchesQuery && matchesTechnology;

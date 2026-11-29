@@ -1,3 +1,5 @@
+import "server-only";
+
 import * as projectRepository from "@/features/projects/repositories/project.repository";
 import {
   projectCreateSchema,
@@ -8,17 +10,36 @@ import type {
   CreateProjectInput,
   UpdateProjectInput,
 } from "@/features/projects/types/project";
+import type { ProjectListQuery } from "@/features/projects/repositories/project.repository";
 
-export function getProjects() {
-  return projectRepository.getProjects();
+export function getAdminProjects(query: ProjectListQuery) {
+  return projectRepository.getAdminProjects(query);
+}
+
+export function getProjectDashboardStats() {
+  return projectRepository.getProjectDashboardStats();
+}
+
+export function updateProjectsStatus(ids: string[], status: "DRAFT" | "PUBLISHED" | "ARCHIVED") {
+  return projectRepository.updateProjectsStatus(ids, status);
+}
+
+export function updateProjectsFeatured(ids: string[], featured: boolean) {
+  return projectRepository.updateProjectsFeatured(ids, featured);
 }
 
 export function getPublishedProjects() {
   return projectRepository.getPublishedProjects();
 }
 
-export function getProjectBySlug(slug: string) {
-  return projectRepository.getProjectBySlug(projectSlugSchema.parse(slug));
+export function getPublishedProjectSitemapEntries() {
+  return projectRepository.getPublishedProjectSitemapEntries();
+}
+
+export function getProjectById(id: string) {
+  const projectId = id.trim();
+  if (!projectId) throw new Error("A project ID is required.");
+  return projectRepository.getProjectById(projectId);
 }
 
 export function getPublishedProjectBySlug(slug: string) {

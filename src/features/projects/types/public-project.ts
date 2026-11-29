@@ -1,16 +1,20 @@
-/** Serializable project fields passed from server routes to presentation components. */
-export type PublicProject = {
+/** Small serializable payload for project cards and related-content lists. */
+export type ProjectCardProject = {
   id: string;
   title: string;
   slug: string;
   shortDescription: string;
-  description: string;
   featured: boolean;
   technologies: string[];
-  githubUrl: string | null;
-  liveUrl: string | null;
   coverImage: string | null;
   createdAt: string;
+};
+
+/** Full published project payload passed to the detail presentation. */
+export type PublicProject = ProjectCardProject & {
+  description: string;
+  githubUrl: string | null;
+  liveUrl: string | null;
 };
 
 export type ProjectGalleryItem = {
@@ -18,7 +22,7 @@ export type ProjectGalleryItem = {
   alt: string;
 };
 
-/** Optional editorial content until case-study fields are modeled in the CMS. */
+/** Case study content consumed by the public project detail presentation. */
 export type ProjectCaseStudy = {
   problem?: string;
   solution?: string;

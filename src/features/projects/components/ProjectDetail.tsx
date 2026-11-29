@@ -5,13 +5,14 @@ import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/layouts/container";
 import { Heading } from "@/components/shared/typography/Heading";
 import { Text } from "@/components/shared/typography/Text";
-import type { ProjectCaseStudy, PublicProject } from "@/features/projects/types/public-project";
+import type { ProjectCardProject, ProjectCaseStudy, PublicProject } from "@/features/projects/types/public-project";
 import { ProjectCard } from "@/features/projects/components/ProjectCard";
 import { getProjectImageSource } from "@/features/projects/utils/image";
+import { getExternalProjectUrl } from "@/features/projects/utils/url";
 
 type ProjectDetailProps = {
   project: PublicProject;
-  relatedProjects: PublicProject[];
+  relatedProjects: ProjectCardProject[];
   caseStudy?: ProjectCaseStudy;
 };
 
@@ -39,6 +40,8 @@ function ExternalProjectLink({ href, children, icon }: { href: string; children:
 export function ProjectDetail({ project, relatedProjects, caseStudy = {} }: ProjectDetailProps) {
   const date = new Date(project.createdAt);
   const coverImage = getProjectImageSource(project.coverImage);
+  const githubUrl = getExternalProjectUrl(project.githubUrl);
+  const liveUrl = getExternalProjectUrl(project.liveUrl);
   return (
     <main className="flex-1 pb-20">
       <Container>
@@ -59,8 +62,8 @@ export function ProjectDetail({ project, relatedProjects, caseStudy = {} }: Proj
             <Heading as="h1" size="display">{project.title}</Heading>
             <Text size="lg" tone="muted">{project.shortDescription}</Text>
             <div className="flex flex-wrap gap-3">
-              {project.githubUrl ? <ExternalProjectLink href={project.githubUrl} icon="github">View source</ExternalProjectLink> : null}
-              {project.liveUrl ? <ExternalProjectLink href={project.liveUrl} icon="external">Live demo</ExternalProjectLink> : null}
+              {githubUrl ? <ExternalProjectLink href={githubUrl} icon="github">View source</ExternalProjectLink> : null}
+              {liveUrl ? <ExternalProjectLink href={liveUrl} icon="external">Live demo</ExternalProjectLink> : null}
             </div>
           </div>
           <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-border bg-muted">
@@ -112,12 +115,12 @@ export function ProjectDetail({ project, relatedProjects, caseStudy = {} }: Proj
 
             {caseStudy.lessonsLearned ? <section id="lessons-learned" className="scroll-mt-24 space-y-4"><SectionHeading id="lessons-heading">Lessons learned</SectionHeading><Text className="max-w-3xl whitespace-pre-line">{caseStudy.lessonsLearned}</Text></section> : null}
 
-            {!project.githubUrl && !project.liveUrl ? null : (
+            {!githubUrl && !liveUrl ? null : (
               <section id="links" className="scroll-mt-24 space-y-4">
                 <SectionHeading id="links-heading">Project links</SectionHeading>
                 <div className="flex flex-wrap gap-3">
-                  {project.githubUrl ? <ExternalProjectLink href={project.githubUrl} icon="github">GitHub repository</ExternalProjectLink> : null}
-                  {project.liveUrl ? <ExternalProjectLink href={project.liveUrl} icon="external">Live demo</ExternalProjectLink> : null}
+                  {githubUrl ? <ExternalProjectLink href={githubUrl} icon="github">GitHub repository</ExternalProjectLink> : null}
+                  {liveUrl ? <ExternalProjectLink href={liveUrl} icon="external">Live demo</ExternalProjectLink> : null}
                 </div>
               </section>
             )}
@@ -134,7 +137,7 @@ export function ProjectDetail({ project, relatedProjects, caseStudy = {} }: Proj
                 <li><a className="hover:text-foreground" href="#technology-stack">Technology stack</a></li>
                 <li><a className="hover:text-foreground" href="#gallery">Gallery</a></li>
                 {caseStudy.lessonsLearned ? <li><a className="hover:text-foreground" href="#lessons-learned">Lessons learned</a></li> : null}
-                {project.githubUrl || project.liveUrl ? <li><a className="hover:text-foreground" href="#links">Links</a></li> : null}
+                {githubUrl || liveUrl ? <li><a className="hover:text-foreground" href="#links">Links</a></li> : null}
               </ul>
             </nav>
           </aside>

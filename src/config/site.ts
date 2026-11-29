@@ -3,13 +3,25 @@ import type { Metadata } from "next";
 /** Shared identity and metadata for the Developer OS application. */
 export const siteConfig = {
   name: "Developer OS",
-  description: "A focused workspace for software development.",
-  url: process.env.NEXT_PUBLIC_SITE_URL,
+  description: "Software engineering projects, technical case studies, and selected work from Developer OS.",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
 } as const;
 
 /** Metadata consumed by the root App Router layout. */
 export const siteMetadata: Metadata = {
-  title: siteConfig.name,
+  metadataBase: new URL(siteConfig.url),
+  title: { default: siteConfig.name, template: `%s | ${siteConfig.name}` },
   description: siteConfig.description,
-  ...(siteConfig.url ? { metadataBase: new URL(siteConfig.url) } : {}),
+  applicationName: siteConfig.name,
+  openGraph: {
+    type: "website",
+    siteName: siteConfig.name,
+    title: siteConfig.name,
+    description: siteConfig.description,
+  },
+  twitter: {
+    card: "summary",
+    title: siteConfig.name,
+    description: siteConfig.description,
+  },
 };

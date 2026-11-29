@@ -19,14 +19,85 @@ model Project {
   slug             String        @unique @db.VarChar(180)
   shortDescription String        @db.VarChar(280)
   description      String        @db.Text
+  architecture     String?       @db.Text
+  problem          String?       @db.Text
+  solution         String?       @db.Text
+  lessonsLearned   String?       @db.Text
   featured         Boolean       @default(false)
   status           ProjectStatus @default(DRAFT)
   technologies     String[]      @default([])
   githubUrl        String?       @db.VarChar(2048)
   liveUrl          String?       @db.VarChar(2048)
   coverImage       String?       @db.VarChar(2048)
+  gallery          String[]      @default([])
+  seoTitle         String?       @db.VarChar(160)
+  seoDescription   String?       @db.VarChar(320)
+  ogImage          String?       @db.VarChar(2048)
+  canonicalUrl     String?       @db.VarChar(2048)
   createdAt        DateTime      @default(now()) @db.Timestamptz(3)
   updatedAt        DateTime      @updatedAt @db.Timestamptz(3)
 
   @@index([status, featured, createdAt(sort: Desc)])
+}
+
+model User {
+  id            String    @id
+  name          String
+  email         String    @unique
+  emailVerified Boolean   @default(false)
+  image         String?
+  role          String    @default("user")
+  banned        Boolean   @default(false)
+  banReason     String?
+  banExpires    DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  sessions      Session[]
+  accounts      Account[]
+}
+
+model Session {
+  id             String   @id
+  expiresAt      DateTime
+  token          String   @unique
+  ipAddress      String?
+  userAgent      String?
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  impersonatedBy String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([userId])
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@unique([providerId, accountId])
+  @@index([userId])
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
 }
