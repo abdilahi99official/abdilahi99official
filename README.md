@@ -1,4 +1,4 @@
-[README_Updated.md](https://github.com/user-attachments/files/35574101/README_Updated.md)
+
 # Hi, I'm Abdilah Ahmed 👋
 
 **Full-Stack Software Engineer** · Morogoro, Tanzania 🇹🇿
