@@ -52,7 +52,6 @@ I'm a **Computer Science Major with a strong foundation in software principles**
 Designed, developed, and delivered a live Swahili-language Forex learning platform for Tanzanian learners, with a structured learning experience from introductory concepts to developing a trading strategy.
 
 - Built a learning portal with interactive lessons, quizzes, and learner progress tracking.
-- Added a live TZS-to-USD converter and an interactive flip-card glossary.
 - Implemented the frontend with **React 19, TypeScript, Vite, Tailwind CSS 4, shadcn/ui, React Router, and TanStack Query**.
 - Used **Supabase and Edge Functions** for backend functionality.
 
@@ -63,7 +62,7 @@ A human-supervised market-price information platform for **Kibaigwa Internationa
 - Provides approved crop prices through mobile web, a text-first page, JSON and plain-text endpoints, and SMS-/USSD-style callbacks with a basic-phone simulator.
 - Includes an officer portal with a submit-and-approve workflow that prevents officers from approving their own submissions.
 - Adds stale-price warnings and usage metrics to support data oversight.
-- Built with **Python, FastAPI, and PostgreSQL**, and deployed on **Render**. Phone numbers are masked before storage.
+- Built with **Python, FastAPI, and PostgreSQL**, and deployed on **Render**.
 
 ### 3. [CrisisLens](https://github.com/abdilahi99official/crisislens): AI-Powered Humanitarian Situation Summariser
 
