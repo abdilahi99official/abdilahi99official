@@ -96,13 +96,13 @@ An application built on the **ReliefWeb API** that uses **LangChain and an LLM**
 
 I'm open to **remote software engineering roles**, technical collaborations, and conversations about building useful software.
 
-- **Portfolio:** [abdilahi99official.vercel.app](https://abdilahi99official.vercel.app)
+- **Portfolio:** [abdilahi99official.framer.website](https://abdilahi99official.framer.website)
 - **LinkedIn:** [linkedin.com/in/abdilahi99official](https://www.linkedin.com/in/abdilahi99official/)
 - **Email:** [abdilahi99official@gmail.com](mailto:abdilahi99official@gmail.com)
 - **Location:** Morogoro, Tanzania 🇹🇿
 
 <p align="left">
-  <a href="https://abdilahi99official.vercel.app">
+  <a href="https://abdilahi99official.framer.website">
     <img src="https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=globe&logoColor=white" alt="Portfolio" />
   </a>
   <a href="https://www.linkedin.com/in/abdilahi99official/">
