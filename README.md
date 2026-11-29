@@ -5,7 +5,7 @@
 
 I build and ship practical web applications, backend APIs, and AI-enabled tools. My work spans full-stack product development, reliable data handling, and software designed for real-world constraints such as low-bandwidth connectivity.
 
-I'm completing a **BSc in Computer Science at the University of Nairobi** (expected December 2026) and am open to **remote international software engineering opportunities**.
+I'm a **Computer Science Major with a strong foundation in software principles** and am open to **remote international software engineering opportunities**.
 
 ---
 
@@ -44,7 +44,7 @@ I'm completing a **BSc in Computer Science at the University of Nairobi** (expec
 
 ## 🚀 Experience & Featured Work
 
-### 1. FX Lab 255 — Swahili Forex Learning Platform
+### 1. FX Lab 255: Swahili Forex Learning Platform
 
 **Freelance Software Developer · July–September 2026**  
 [Visit forexlab255.online](https://forexlab255.online)
@@ -56,7 +56,7 @@ Designed, developed, and delivered a live Swahili-language Forex learning platfo
 - Implemented the frontend with **React 19, TypeScript, Vite, Tailwind CSS 4, shadcn/ui, React Router, and TanStack Query**.
 - Used **Supabase and Edge Functions** for backend functionality.
 
-### 2. [AgriPride Market Link](https://github.com/abdilahi99official/AgriPride-Market-Link) — Low-Bandwidth Grain-Market Price App
+### 2. [AgriPride Market Link](https://github.com/abdilahi99official/AgriPride-Market-Link): Low-Bandwidth Grain-Market Price App
 
 A human-supervised market-price information platform for **Kibaigwa International Grain Market, Dodoma**, designed to make approved crop prices accessible through lightweight interfaces.
 
@@ -65,7 +65,7 @@ A human-supervised market-price information platform for **Kibaigwa Internationa
 - Adds stale-price warnings and usage metrics to support data oversight.
 - Built with **Python, FastAPI, and PostgreSQL**, and deployed on **Render**. Phone numbers are masked before storage.
 
-### 3. [CrisisLens](https://github.com/abdilahi99official/crisislens) — AI-Powered Humanitarian Situation Summariser
+### 3. [CrisisLens](https://github.com/abdilahi99official/crisislens): AI-Powered Humanitarian Situation Summariser
 
 An application built on the **ReliefWeb API** that uses **LangChain and an LLM** to generate plain-language crisis briefings.
 
@@ -97,13 +97,13 @@ An application built on the **ReliefWeb API** that uses **LangChain and an LLM**
 
 I'm open to **remote software engineering roles**, technical collaborations, and conversations about building useful software.
 
-- **Portfolio:** [abdilahi99official.vercel.app/projects](https://abdilahi99official.vercel.app/projects)
+- **Portfolio:** [abdilahi99official.vercel.app](https://abdilahi99official.vercel.app)
 - **LinkedIn:** [linkedin.com/in/abdilahi99official](https://www.linkedin.com/in/abdilahi99official/)
 - **Email:** [abdilahi99official@gmail.com](mailto:abdilahi99official@gmail.com)
 - **Location:** Morogoro, Tanzania 🇹🇿
 
 <p align="left">
-  <a href="https://abdilahi99official.vercel.app/projects">
+  <a href="https://abdilahi99official.vercel.app">
     <img src="https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=globe&logoColor=white" alt="Portfolio" />
   </a>
   <a href="https://www.linkedin.com/in/abdilahi99official/">
